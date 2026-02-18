@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitare | Premium Digital Invitations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+          --gold: #C5A059;
+          --champagne: #F7F3E9;
+          --bg-light: #FDFCF0;
+          /* Curva de lujo: rápida al inicio, muy suave al final */
+          --transition-luxury: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: #1A1A1A;
+            scroll-behavior: smooth;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Revelación al Scroll */
+        .reveal {
+          opacity: 0;
+          transform: translateY(60px);
+          transition: var(--transition-luxury);
+          will-change: transform, opacity;
+        }
+        
+        .reveal.active {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        .reveal-scale {
+          opacity: 0;
+          transform: scale(0.9) translateY(30px);
+          transition: var(--transition-luxury);
+        }
+
+        .reveal-scale.active {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+
+        /* Ken Burns Cinematic: Zoom infinito lento */
+        @keyframes kenburns {
+          0% { transform: scale(1); }
+          100% { transform: scale(1.18); }
+        }
+
+        .ken-burns {
+          overflow: hidden;
+        }
+
+        .ken-burns img {
+          animation: kenburns 40s ease-out forwards;
+        }
+
+        /* Pulse rítmico para música */
+        @keyframes pulse-music {
+          0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+          70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(197, 160, 89, 0); }
+          100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+        }
+
+        .animate-pulse-music {
+          animation: pulse-music 2.5s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        /* Modal de confirmación con slide-up */
+        @keyframes slide-up {
+          from { transform: translateY(100%); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+          animation: slide-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Custom Selection */
+        ::selection { background: var(--gold); color: white; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg-light); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        /* Efectos de vidrio (Glassmorphism) para RSVP */
+        .glass {
+          background: rgba(255, 255, 255, 0.8);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom": "https://esm.sh/react-dom@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.564.0",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
